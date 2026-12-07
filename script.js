@@ -63,7 +63,7 @@ const projects = [
       pt: 'Gestão de passagens aéreas: cadastro de clientes, controle de voos e reservas, emissão de passagens e relatórios.',
       en: 'Airline ticket management: customers, flights and bookings, ticket issuing and reports.' },
     tags: ['HTML', 'Trabalho em equipe'] },
-  { repo: 'LifeHub', cats: ['team', 'web'], kind: { pt: 'Projeto em grupo', en: 'Team project' },
+  { repo: 'LifeHub', demo: 'https://luanbasani.github.io/LifeHub/', cats: ['team', 'web'], kind: { pt: 'Projeto em grupo', en: 'Team project' },
     desc: {
       pt: 'Site estático com guia visual de descarte correto de resíduos e indicação de pontos de coleta sustentáveis.',
       en: 'Static website with a visual guide to proper waste disposal and sustainable collection points.' },
@@ -98,7 +98,7 @@ const i18n = {
     about_p2: 'Tenho interesse em back-end, APIs REST e arquitetura de software. Gosto de organizar o código em camadas (MVC), documentar o que faço e trabalhar em equipe com Git e GitHub.',
     f0_k: 'Atualmente', f1_k: 'Foco atual', f1_v: 'Java + Spring Boot', f2_k: 'Também estudo', f2_v: 'Flutter, JavaScript, PHP',
     f3_k: 'Objetivo', f3_v: 'Atuar como desenvolvedor back-end', f4_k: 'Local',
-    proj_t: 'Projetos', proj_more: 'Ver todos os repositórios no GitHub →', code: 'Ver código →', role_l: 'Minha parte:', study_t: 'Exercícios e estudos', study_p: 'Projetos menores feitos para praticar conceitos das aulas.', featured: 'DESTAQUE',
+    proj_t: 'Projetos', proj_more: 'Ver todos os repositórios no GitHub →', code: 'Ver código →', site: 'Ver site ↗', role_l: 'Minha parte:', study_t: 'Exercícios e estudos', study_p: 'Projetos menores feitos para praticar conceitos das aulas.', featured: 'DESTAQUE',
     skills_t: 'Tecnologias', sk_lang: 'Linguagens', sk_back: 'Back-End & Dados', sk_front: 'Front-End & Mobile',
     sk_tools: 'Ferramentas & Práticas', sk_req: 'Levantamento de requisitos',
     edu_t: 'Formação', edu_course: 'Técnico em Desenvolvimento de Sistemas', edu_now: 'jan. 2025 – dez. 2026',
@@ -130,7 +130,7 @@ const i18n = {
     about_p2: "I'm interested in back-end, REST APIs and software architecture. I like organizing code in layers (MVC), documenting my work and collaborating with Git and GitHub.",
     f0_k: 'Currently', f1_k: 'Current focus', f1_v: 'Java + Spring Boot', f2_k: 'Also learning', f2_v: 'Flutter, JavaScript, PHP',
     f3_k: 'Goal', f3_v: 'Work as a back-end developer', f4_k: 'Location',
-    proj_t: 'Projects', proj_more: 'See all repositories on GitHub →', code: 'View code →', role_l: 'My part:', study_t: 'Exercises and studies', study_p: 'Smaller projects built to practice concepts from class.', featured: 'FEATURED',
+    proj_t: 'Projects', proj_more: 'See all repositories on GitHub →', code: 'View code →', site: 'Visit site ↗', role_l: 'My part:', study_t: 'Exercises and studies', study_p: 'Smaller projects built to practice concepts from class.', featured: 'FEATURED',
     skills_t: 'Technologies', sk_lang: 'Languages', sk_back: 'Back-End & Data', sk_front: 'Front-End & Mobile',
     sk_tools: 'Tools & Practices', sk_req: 'Requirements analysis',
     edu_t: 'Education', edu_course: 'Technical Degree in Systems Development', edu_now: 'Jan 2025 – Dec 2026',
@@ -169,7 +169,7 @@ function renderProjects() {
         <p class="d">${p.desc[lang]}</p>
         ${p.role ? `<p class="role"><b>${i18n[lang].role_l}</b> ${p.role[lang]}</p>` : ''}
         <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
-        <a href="${p.url || GH + p.repo}" target="_blank" rel="noopener">${i18n[lang].code}</a>
+        <a href="${p.url || GH + p.repo}" target="_blank" rel="noopener">${i18n[lang].code}</a>${p.demo ? ` <a class="demo" href="${p.demo}" target="_blank" rel="noopener">${i18n[lang].site}</a>` : ''}
       </div>
     </article>`).join('');
 

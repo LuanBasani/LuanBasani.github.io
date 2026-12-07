@@ -104,6 +104,7 @@ h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.04em;font-we
 .tags span:hover{border-color:var(--accent)}
 .card a{font-size:14px;font-weight:500;color:var(--accent)}
 .card a:hover{text-decoration:underline}
+.card a.demo{margin-left:16px;color:var(--text)}
 @keyframes pop{from{opacity:0;transform:translateY(14px)}}
 .more{margin-top:28px}
 .more a{color:var(--muted);font-size:15px}.more a:hover{color:var(--accent)}
