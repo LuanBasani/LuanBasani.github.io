@@ -7,94 +7,76 @@
 <meta name="description" content="Portfólio de Enzo Luan Basani, desenvolvedor em formação focado em back-end com Java e Spring Boot.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<header class="nav">
-  <a href="#top" class="logo">enzo<span>.dev</span></a>
-  <nav>
-    <a href="#about" data-i18n="nav_about">Sobre</a>
-    <a href="#projects" data-i18n="nav_projects">Projetos</a>
-    <a href="#skills" data-i18n="nav_skills">Skills</a>
-    <a href="#education" data-i18n="nav_edu">Formação</a>
-    <a href="#contact" data-i18n="nav_contact">Contato</a>
-  </nav>
-  <button id="lang" class="lang" aria-label="Alternar idioma / Switch language">EN</button>
-</header>
-
-<main id="top">
+<main>
   <section class="hero">
-    <p class="eyebrow mono" data-i18n="hero_eyebrow">Olá, eu sou</p>
-    <h1>Enzo Luan Basani</h1>
-    <h2 data-i18n="hero_role">Desenvolvedor em formação · Back-End</h2>
-    <p class="lead" data-i18n="hero_lead">Estudante de Desenvolvimento de Sistemas no SENAI Americana. Construo aplicações com Java, Spring Boot, Flutter e JavaScript, e busco meu primeiro estágio para crescer junto a um time experiente.</p>
-    <div class="cta">
-      <a class="btn primary" href="#projects" data-i18n="cta_projects">Ver projetos</a>
-      <a class="btn" href="#contact" data-i18n="cta_contact">Entrar em contato</a>
-    </div>
-    <p class="status"><i></i><span data-i18n="status">Disponível para estágio · Americana, SP</span></p>
-  </section>
-
-  <section id="about" class="reveal">
-    <h3 class="section-title"><span class="mono">01</span> <span data-i18n="about_t">Sobre</span></h3>
-    <div class="about">
-      <div>
-        <p data-i18n="about_p1">Sou técnico em formação em Desenvolvimento de Sistemas no SENAI Americana. Durante o curso construí projetos reais para aplicar na prática o que aprendo, de sistemas web e APIs a aplicativos mobile.</p>
-        <p data-i18n="about_p2">Tenho interesse em back-end, APIs REST e arquitetura de software. Gosto de organizar o código em camadas (MVC), documentar o que faço e trabalhar em equipe com Git e GitHub.</p>
+    <div class="hero-text">
+      <p class="eyebrow mono" data-i18n="hero_eyebrow">Olá, eu sou</p>
+      <h1>Enzo Luan <span class="grad">Basani</span></h1>
+      <h2><span data-i18n="hero_pre">Desenvolvedor focado em</span> <span id="typed" class="typed"></span><span class="caret"></span></h2>
+      <p class="lead" data-i18n="hero_lead"></p>
+      <div class="cta">
+        <a class="btn primary" href="projetos.html" data-i18n="cta_projects">Ver projetos</a>
+        <a class="btn" href="contato.html" data-i18n="cta_contact">Entrar em contato</a>
       </div>
-      <ul class="facts">
-        <li><b data-i18n="f1_k">Foco atual</b><span data-i18n="f1_v">Java + Spring Boot</span></li>
-        <li><b data-i18n="f2_k">Também estudo</b><span data-i18n="f2_v">Flutter, JavaScript, PHP</span></li>
-        <li><b data-i18n="f3_k">Objetivo</b><span data-i18n="f3_v">Primeiro estágio em desenvolvimento</span></li>
-        <li><b data-i18n="f4_k">Local</b><span>Americana, SP</span></li>
-      </ul>
+      <p class="status"><i></i><span data-i18n="status"></span></p>
+    </div>
+    <div class="code-card" aria-hidden="true">
+      <div class="code-bar"><i></i><i></i><i></i><span class="mono">Enzo.java</span></div>
+<pre class="mono"><span class="k">public class</span> <span class="t">Enzo</span> <span class="k">extends</span> <span class="t">Developer</span> {
+
+  <span class="k">String</span> focus = <span class="s">"Back-End"</span>;
+  <span class="k">String</span> school = <span class="s">"SENAI Americana"</span>;
+  <span class="k">String[]</span> stack = {
+    <span class="s">"Java"</span>, <span class="s">"Spring Boot"</span>,
+    <span class="s">"Flutter"</span>, <span class="s">"PostgreSQL"</span>
+  };
+  <span class="k">boolean</span> openToWork = <span class="k">true</span>;
+
+  <span class="k">void</span> <span class="f">learn</span>() {
+    <span class="c">// sempre aprendendo, sempre evoluindo</span>
+  }
+}</pre>
     </div>
   </section>
 
-  <section id="projects" class="reveal">
-    <h3 class="section-title"><span class="mono">02</span> <span data-i18n="proj_t">Projetos</span></h3>
-    <div id="grid" class="grid"></div>
-    <p class="more"><a href="https://github.com/LuanBasani?tab=repositories" target="_blank" rel="noopener" data-i18n="proj_more">Ver todos os repositórios no GitHub →</a></p>
+  <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+
+  <section class="stats reveal">
+    <div><b id="st_repos" data-n="56">56</b><span data-i18n="st_repos"></span></div>
+    <div><b id="st_langs" data-n="9">9</b><span data-i18n="st_langs"></span></div>
+    <div><b data-n="7">7</b><span data-i18n="st_feat"></span></div>
+    <div><b>2º</b><span data-i18n="st_year"></span></div>
   </section>
 
-  <section id="skills" class="reveal">
-    <h3 class="section-title"><span class="mono">03</span> <span data-i18n="skills_t">Tecnologias</span></h3>
-    <div class="skills">
-      <div><h4 data-i18n="sk_lang">Linguagens</h4><p class="tags"><span>Java</span><span>Python</span><span>JavaScript</span><span>TypeScript</span><span>PHP</span><span>Dart</span><span>SQL</span></p></div>
-      <div><h4 data-i18n="sk_back">Back-End & Dados</h4><p class="tags"><span>Spring Boot</span><span>Spring Data JPA</span><span>Node.js</span><span>PostgreSQL</span><span>APIs REST</span></p></div>
-      <div><h4 data-i18n="sk_front">Front-End & Mobile</h4><p class="tags"><span>HTML</span><span>CSS</span><span>Thymeleaf</span><span>Flutter</span><span>Provider</span></p></div>
-      <div><h4 data-i18n="sk_tools">Ferramentas & Práticas</h4><p class="tags"><span>Git</span><span>GitHub</span><span>VS Code</span><span>Maven</span><span>MVC</span><span data-i18n="sk_req">Levantamento de requisitos</span></p></div>
+  <section class="reveal">
+    <div class="row-head">
+      <h3 class="section-title" data-i18n="home_proj_t">Projetos recentes</h3>
+      <a class="arrow-link" href="projetos.html" data-i18n="home_proj_all">Ver todos →</a>
     </div>
+    <div id="grid" class="grid" data-limit="3"></div>
   </section>
 
-  <section id="education" class="reveal">
-    <h3 class="section-title"><span class="mono">04</span> <span data-i18n="edu_t">Formação</span></h3>
-    <div class="timeline">
-      <article>
-        <h4 data-i18n="edu_course">Técnico em Desenvolvimento de Sistemas</h4>
-        <p class="meta mono">SENAI Americana · <span data-i18n="edu_now">em andamento</span></p>
-        <p data-i18n="edu_y1"><b>1º ano:</b> lógica de programação, redes, sistemas operacionais, HTML, fundamentos de back-end, banco de dados e levantamento de requisitos.</p>
-        <p data-i18n="edu_y2"><b>2º ano:</b> back-end avançado, desenvolvimento mobile, front-end e projetos completos, do planejamento à entrega.</p>
-      </article>
-    </div>
-  </section>
-
-  <section id="contact" class="reveal">
-    <h3 class="section-title"><span class="mono">05</span> <span data-i18n="contact_t">Contato</span></h3>
-    <p class="lead" data-i18n="contact_p">Estou em busca do meu primeiro estágio. Vamos conversar?</p>
-    <div class="links">
-      <a class="btn primary" href="mailto:luanbasani@gmail.com">luanbasani@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/luanbasani/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/LuanBasani" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="https://www.instagram.com/luanbasani/" target="_blank" rel="noopener">Instagram</a>
+  <section class="reveal">
+    <div class="split">
+      <a class="tile" href="sobre.html">
+        <span class="mono" data-i18n="tile_about_k">Sobre</span>
+        <h4 data-i18n="tile_about_t"></h4>
+        <p data-i18n="tile_about_p"></p>
+        <b>→</b>
+      </a>
+      <a class="tile" href="contato.html">
+        <span class="mono" data-i18n="tile_contact_k">Contato</span>
+        <h4 data-i18n="contact_h"></h4>
+        <p data-i18n="tile_contact_p"></p>
+        <b>→</b>
+      </a>
     </div>
   </section>
 </main>
-
-<footer>© <span id="year"></span> Enzo Luan Basani</footer>
-
 <script src="script.js"></script>
 </body>
 </html>
