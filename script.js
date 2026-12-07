@@ -19,14 +19,14 @@ document.body.insertAdjacentHTML('beforeend',
 
 // Projetos: edite aqui. cats: backend | mobile | web | team
 const projects = [
-  { repo: 'TriaSus', name: 'TriaSus', url: 'https://github.com/larissavlima7-cmd/TriaSus', cats: ['backend', 'mobile', 'web', 'team'], featured: true,
+  { repo: 'TriaSus', img: { src: 'img/triasus-mobile.webp', alt: { pt: 'Tela Solicitações do app mobile do TriaSus', en: 'Requests screen of the TriaSus mobile app' } }, name: 'TriaSus', url: 'https://github.com/larissavlima7-cmd/TriaSus', cats: ['backend', 'mobile', 'web', 'team'], featured: true,
     kind: { pt: 'Full Stack · Projeto em grupo', en: 'Full Stack · Team project' },
     desc: {
       pt: 'Plataforma de pré-triagem e qualificação documental para encaminhamentos nas UBSs de Americana. Garante que cada pedido chegue completo e legível à Central de Regulação, reduzindo devoluções e retrabalho. API em Java com Spring Boot, painel web em Angular e app mobile em Flutter, com acesso por perfil e registro de auditoria.',
       en: 'Pre-triage and document qualification platform for referrals at primary care units (UBS) in Americana, Brazil. Makes sure each request reaches the regulation center complete and legible, reducing returns and rework. Java Spring Boot API, Angular web dashboard and Flutter mobile app, with role-based access and audit logging.' },
     role: { pt: 'Painel web em Angular e integração com o app mobile.', en: 'Angular web dashboard and integration with the mobile app.' },
     tags: ['Java', 'Spring Boot', 'Angular', 'Flutter', 'PostgreSQL', 'JWT'] },
-  { repo: 'EAM-SENAI', name: 'EAM Control', cats: ['web', 'team'], featured: true,
+  { repo: 'EAM-SENAI', img: { src: 'img/eam-dashboard.webp', alt: { pt: 'Painel do EAM Control com indicadores de chamados', en: 'EAM Control dashboard with ticket indicators' } }, name: 'EAM Control', cats: ['web', 'team'], featured: true,
     kind: { pt: 'Full Stack · Projeto em grupo', en: 'Full Stack · Team project' },
     desc: {
       pt: 'Sistema de gestão de manutenção e chamados internos do INTEGRA SENAI 2026. Centraliza a abertura e o acompanhamento de chamados de manutenção e serviços internos, com testes automatizados.',
@@ -58,12 +58,12 @@ const projects = [
       pt: 'CRUD no terminal para biblioteca de jogos e wishlist estilo Steam, com dados salvos em arquivo JSON local.',
       en: 'Terminal CRUD for a Steam-style game library and wishlist, with data stored in a local JSON file.' },
     tags: ['Python', 'JSON'] },
-  { repo: 'BonVoyage', cats: ['team', 'web'], kind: { pt: 'Projeto em grupo', en: 'Team project' },
+  { repo: 'BonVoyage', img: { src: 'img/bonvoyage.webp', alt: { pt: 'Tela inicial do BonVoyage', en: 'BonVoyage home screen' } }, cats: ['team', 'web'], kind: { pt: 'Projeto em grupo', en: 'Team project' },
     desc: {
       pt: 'Gestão de passagens aéreas: cadastro de clientes, controle de voos e reservas, emissão de passagens e relatórios.',
       en: 'Airline ticket management: customers, flights and bookings, ticket issuing and reports.' },
     tags: ['HTML', 'Trabalho em equipe'] },
-  { repo: 'LifeHub', demo: 'https://luanbasani.github.io/LifeHub/', cats: ['team', 'web'], kind: { pt: 'Projeto em grupo', en: 'Team project' },
+  { repo: 'LifeHub', img: { src: 'img/lifehub.webp', alt: { pt: 'Página inicial do Life Hub', en: 'Life Hub home page' } }, demo: 'https://luanbasani.github.io/LifeHub/', cats: ['team', 'web'], kind: { pt: 'Projeto em grupo', en: 'Team project' },
     desc: {
       pt: 'Site estático com guia visual de descarte correto de resíduos e indicação de pontos de coleta sustentáveis.',
       en: 'Static website with a visual guide to proper waste disposal and sustainable collection points.' },
@@ -162,6 +162,7 @@ function renderProjects() {
   const big = p => p.featured && filter === 'all' && !limit;
   grid.innerHTML = main.map((p, i) => `
     <article class="card${big(p) ? ' feat' : ''}" style="animation-delay:${i * 60}ms">
+      ${p.img ? `<img class="shot${p.img.fit ? ' ' + p.img.fit : ''}" src="${p.img.src}" alt="${p.img.alt[lang]}" loading="lazy" >` : ''}
       <div class="body">
         ${big(p) ? `<span class="badge">${i18n[lang].featured}</span>` : ''}
         <h4>${nameOf(p)}</h4>
