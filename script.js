@@ -19,13 +19,19 @@ document.body.insertAdjacentHTML('beforeend',
 
 // Projetos: edite aqui. cats: backend | mobile | web | team
 const projects = [
+  { repo: 'TriaSus', name: 'TriaSus', url: 'https://github.com/larissavlima7-cmd/TriaSus', cats: ['backend', 'mobile', 'web', 'team'], featured: true,
+    kind: { pt: 'Full Stack · Projeto em grupo', en: 'Full Stack · Team project' },
+    desc: {
+      pt: 'Plataforma de pré-triagem e qualificação documental para encaminhamentos nas UBSs de Americana. Garante que cada pedido chegue completo e legível à Central de Regulação, reduzindo devoluções e retrabalho. API em Java com Spring Boot, painel web em Angular e app mobile em Flutter, com acesso por perfil e registro de auditoria.',
+      en: 'Pre-triage and document qualification platform for referrals at primary care units (UBS) in Americana, Brazil. Makes sure each request reaches the regulation center complete and legible, reducing returns and rework. Java Spring Boot API, Angular web dashboard and Flutter mobile app, with role-based access and audit logging.' },
+    tags: ['Java', 'Spring Boot', 'Angular', 'Flutter', 'PostgreSQL', 'JWT'] },
   { repo: 'EAM-SENAI', name: 'EAM Control', cats: ['web', 'team'], featured: true,
     kind: { pt: 'Full Stack · Projeto em grupo', en: 'Full Stack · Team project' },
     desc: {
       pt: 'Sistema de gestão de manutenção e chamados internos do INTEGRA SENAI 2026. Centraliza a abertura e o acompanhamento de chamados de manutenção e serviços internos, com testes automatizados.',
       en: 'Maintenance and internal service request management system for INTEGRA SENAI 2026. Centralizes opening and tracking of maintenance and service tickets, with automated tests.' },
     tags: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Prisma', 'SQLite', 'Vitest'] },
-  { repo: 'gerenciamento-estoque', cats: ['backend', 'web'], featured: true,
+  { repo: 'gerenciamento-estoque', cats: ['backend', 'web'],
     kind: { pt: 'Back-End · Web', en: 'Back-End · Web' },
     desc: {
       pt: 'Sistema de controle de materiais e ativos patrimoniais para a unidade do SENAI-SP, cobrindo laboratórios, salas de aula e demais áreas.',
@@ -161,7 +167,7 @@ function renderProjects() {
         <p class="kind mono">${p.kind[lang]}</p>
         <p class="d">${p.desc[lang]}</p>
         <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
-        <a href="${GH}${p.repo}" target="_blank" rel="noopener">${i18n[lang].code}</a>
+        <a href="${p.url || GH + p.repo}" target="_blank" rel="noopener">${i18n[lang].code}</a>
       </div>
     </article>`).join('');
 
