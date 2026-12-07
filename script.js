@@ -19,6 +19,12 @@ document.body.insertAdjacentHTML('beforeend',
 
 // Projetos: edite aqui. cats: backend | mobile | web | team
 const projects = [
+  { repo: 'EAM-SENAI', name: 'EAM Control', cats: ['web', 'team'], featured: true,
+    kind: { pt: 'Full Stack · Projeto em grupo', en: 'Full Stack · Team project' },
+    desc: {
+      pt: 'Sistema de gestão de manutenção e chamados internos do INTEGRA SENAI 2026. Centraliza a abertura e o acompanhamento de chamados de manutenção e serviços internos, com testes automatizados.',
+      en: 'Maintenance and internal service request management system for INTEGRA SENAI 2026. Centralizes opening and tracking of maintenance and service tickets, with automated tests.' },
+    tags: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Prisma', 'SQLite', 'Vitest'] },
   { repo: 'gerenciamento-estoque', cats: ['backend', 'web'], featured: true,
     kind: { pt: 'Back-End · Web', en: 'Back-End · Web' },
     desc: {
@@ -30,17 +36,17 @@ const projects = [
       pt: 'App de hábitos sustentáveis com lista de pendentes e concluídos, dashboard de progresso, pontuação ecológica e meta semanal.',
       en: 'Sustainable habits app with pending and completed lists, progress dashboard, eco score and weekly goal.' },
     tags: ['Flutter', 'Dart', 'Provider', 'MVC'] },
-  { repo: 'Evento-Check', cats: ['web'], kind: { pt: 'Front-End', en: 'Front-End' },
+  { repo: 'Evento-Check', study: true, cats: ['web'], kind: { pt: 'Front-End', en: 'Front-End' },
     desc: {
       pt: 'Protótipo de credenciamento de eventos com validação em tempo real, lista dinâmica de confirmados, modo escuro e atalhos de teclado.',
       en: 'Event check-in prototype with real-time validation, dynamic guest list, dark mode and keyboard shortcuts.' },
     tags: ['HTML', 'CSS', 'JavaScript'] },
-  { repo: 'Sistema-de-Controle-de-Quitanda', cats: ['web'], kind: { pt: 'Web · MVC', en: 'Web · MVC' },
+  { repo: 'Sistema-de-Controle-de-Quitanda', study: true, cats: ['web'], kind: { pt: 'Web · MVC', en: 'Web · MVC' },
     desc: {
       pt: 'Aplicação web em MVC para controle de estoque e vendas, documentada segundo a norma ISO/IEC/IEEE 29148:2018.',
       en: 'MVC web application for stock and sales control, documented following ISO/IEC/IEEE 29148:2018.' },
     tags: ['JavaScript', 'MVC', 'Requisitos'] },
-  { repo: 'Mini-Steam-CRUD', cats: ['backend'], kind: { pt: 'Terminal', en: 'CLI' },
+  { repo: 'Mini-Steam-CRUD', study: true, cats: ['backend'], kind: { pt: 'Terminal', en: 'CLI' },
     desc: {
       pt: 'CRUD no terminal para biblioteca de jogos e wishlist estilo Steam, com dados salvos em arquivo JSON local.',
       en: 'Terminal CRUD for a Steam-style game library and wishlist, with data stored in a local JSON file.' },
@@ -85,7 +91,7 @@ const i18n = {
     about_p2: 'Tenho interesse em back-end, APIs REST e arquitetura de software. Gosto de organizar o código em camadas (MVC), documentar o que faço e trabalhar em equipe com Git e GitHub.',
     f0_k: 'Atualmente', f1_k: 'Foco atual', f1_v: 'Java + Spring Boot', f2_k: 'Também estudo', f2_v: 'Flutter, JavaScript, PHP',
     f3_k: 'Objetivo', f3_v: 'Atuar como desenvolvedor back-end', f4_k: 'Local',
-    proj_t: 'Projetos', proj_more: 'Ver todos os repositórios no GitHub →', code: 'Ver código →', featured: 'DESTAQUE',
+    proj_t: 'Projetos', proj_more: 'Ver todos os repositórios no GitHub →', code: 'Ver código →', study_t: 'Exercícios e estudos', study_p: 'Projetos menores feitos para praticar conceitos das aulas.', featured: 'DESTAQUE',
     skills_t: 'Tecnologias', sk_lang: 'Linguagens', sk_back: 'Back-End & Dados', sk_front: 'Front-End & Mobile',
     sk_tools: 'Ferramentas & Práticas', sk_req: 'Levantamento de requisitos',
     edu_t: 'Formação', edu_course: 'Técnico em Desenvolvimento de Sistemas', edu_now: 'jan. 2025 – dez. 2026',
@@ -117,7 +123,7 @@ const i18n = {
     about_p2: "I'm interested in back-end, REST APIs and software architecture. I like organizing code in layers (MVC), documenting my work and collaborating with Git and GitHub.",
     f0_k: 'Currently', f1_k: 'Current focus', f1_v: 'Java + Spring Boot', f2_k: 'Also learning', f2_v: 'Flutter, JavaScript, PHP',
     f3_k: 'Goal', f3_v: 'Work as a back-end developer', f4_k: 'Location',
-    proj_t: 'Projects', proj_more: 'See all repositories on GitHub →', code: 'View code →', featured: 'FEATURED',
+    proj_t: 'Projects', proj_more: 'See all repositories on GitHub →', code: 'View code →', study_t: 'Exercises and studies', study_p: 'Smaller projects built to practice concepts from class.', featured: 'FEATURED',
     skills_t: 'Technologies', sk_lang: 'Languages', sk_back: 'Back-End & Data', sk_front: 'Front-End & Mobile',
     sk_tools: 'Tools & Practices', sk_req: 'Requirements analysis',
     edu_t: 'Education', edu_course: 'Technical Degree in Systems Development', edu_now: 'Jan 2025 – Dec 2026',
@@ -137,24 +143,38 @@ const i18n = {
 let lang = localStorage.getItem('lang') || (navigator.language.startsWith('pt') ? 'pt' : 'en');
 let filter = 'all';
 
+const nameOf = p => p.name || p.repo;
+
 function renderProjects() {
   const grid = document.getElementById('grid');
   if (!grid) return;
   const limit = +grid.dataset.limit || 0;
-  let list = projects.filter(p => filter === 'all' || p.cats.includes(filter));
-  if (limit) list = list.slice(0, limit);
+  const all = projects.filter(p => filter === 'all' || p.cats.includes(filter));
+  let main = all.filter(p => !p.study);
+  if (limit) main = main.slice(0, limit);
   const big = p => p.featured && filter === 'all' && !limit;
-  grid.innerHTML = list.map((p, i) => `
+  grid.innerHTML = main.map((p, i) => `
     <article class="card${big(p) ? ' feat' : ''}" style="animation-delay:${i * 60}ms">
       <div class="body">
         ${big(p) ? `<span class="badge">${i18n[lang].featured}</span>` : ''}
-        <h4>${p.repo}</h4>
+        <h4>${nameOf(p)}</h4>
         <p class="kind mono">${p.kind[lang]}</p>
         <p class="d">${p.desc[lang]}</p>
         <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
         <a href="${GH}${p.repo}" target="_blank" rel="noopener">${i18n[lang].code}</a>
       </div>
     </article>`).join('');
+
+  const study = document.getElementById('study');
+  if (!study) return;
+  const rows = all.filter(p => p.study);
+  study.innerHTML = rows.length ? `
+    <h3 class="section-title small">${i18n[lang].study_t}</h3>
+    <p class="study-note">${i18n[lang].study_p}</p>
+    <div class="study-list">${rows.map(p => `
+      <a class="study-row" href="${GH}${p.repo}" target="_blank" rel="noopener">
+        <b>${nameOf(p)}</b><span>${p.desc[lang]}</span><em class="mono">${p.tags.join(' · ')}</em>
+      </a>`).join('')}</div>` : '';
 }
 
 function renderFilters() {
@@ -224,6 +244,7 @@ async function loadStats() {
     }
   } catch (e) {}
   document.getElementById('st_repos').dataset.n = repos;
+  const sp = document.getElementById('st_proj'); if (sp) sp.dataset.n = projects.filter(p => !p.study).length;
   document.getElementById('st_langs').dataset.n = langs;
 }
 
