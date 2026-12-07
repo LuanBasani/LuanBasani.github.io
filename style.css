@@ -197,7 +197,7 @@ footer{padding-top:96px}
 .hero-photo img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--border);box-shadow:0 30px 80px -30px rgba(212,163,115,.35)}
 .hero-photo::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--accent);border-radius:18px;z-index:-1;opacity:.55}
 @media (max-width:760px){.hero-photo{justify-self:center;width:min(78%,300px);margin-top:12px}}
-.about-photo{display:block;width:100%;max-width:220px;aspect-ratio:1;object-fit:cover;border-radius:16px;border:1px solid var(--border);margin-bottom:22px}
+.about-photo{display:block;height:auto;width:100%;max-width:220px;aspect-ratio:1;object-fit:cover;border-radius:16px;border:1px solid var(--border);margin-bottom:22px}
 .card.feat .shot{width:52%;margin-right:-34px;object-position:left top;background:#0e161a}
 .card.feat .shot.phone{object-fit:contain;object-position:center}
 @media (max-width:760px){.card.feat .shot{width:calc(100% + 68px);margin:-34px -34px 22px;aspect-ratio:16/10;object-position:top}}
