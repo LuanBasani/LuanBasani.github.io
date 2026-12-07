@@ -24,6 +24,7 @@ const projects = [
     desc: {
       pt: 'Plataforma de pré-triagem e qualificação documental para encaminhamentos nas UBSs de Americana. Garante que cada pedido chegue completo e legível à Central de Regulação, reduzindo devoluções e retrabalho. API em Java com Spring Boot, painel web em Angular e app mobile em Flutter, com acesso por perfil e registro de auditoria.',
       en: 'Pre-triage and document qualification platform for referrals at primary care units (UBS) in Americana, Brazil. Makes sure each request reaches the regulation center complete and legible, reducing returns and rework. Java Spring Boot API, Angular web dashboard and Flutter mobile app, with role-based access and audit logging.' },
+    role: { pt: 'Painel web em Angular e integração com o app mobile.', en: 'Angular web dashboard and integration with the mobile app.' },
     tags: ['Java', 'Spring Boot', 'Angular', 'Flutter', 'PostgreSQL', 'JWT'] },
   { repo: 'EAM-SENAI', name: 'EAM Control', cats: ['web', 'team'], featured: true,
     kind: { pt: 'Full Stack · Projeto em grupo', en: 'Full Stack · Team project' },
@@ -97,7 +98,7 @@ const i18n = {
     about_p2: 'Tenho interesse em back-end, APIs REST e arquitetura de software. Gosto de organizar o código em camadas (MVC), documentar o que faço e trabalhar em equipe com Git e GitHub.',
     f0_k: 'Atualmente', f1_k: 'Foco atual', f1_v: 'Java + Spring Boot', f2_k: 'Também estudo', f2_v: 'Flutter, JavaScript, PHP',
     f3_k: 'Objetivo', f3_v: 'Atuar como desenvolvedor back-end', f4_k: 'Local',
-    proj_t: 'Projetos', proj_more: 'Ver todos os repositórios no GitHub →', code: 'Ver código →', study_t: 'Exercícios e estudos', study_p: 'Projetos menores feitos para praticar conceitos das aulas.', featured: 'DESTAQUE',
+    proj_t: 'Projetos', proj_more: 'Ver todos os repositórios no GitHub →', code: 'Ver código →', role_l: 'Minha parte:', study_t: 'Exercícios e estudos', study_p: 'Projetos menores feitos para praticar conceitos das aulas.', featured: 'DESTAQUE',
     skills_t: 'Tecnologias', sk_lang: 'Linguagens', sk_back: 'Back-End & Dados', sk_front: 'Front-End & Mobile',
     sk_tools: 'Ferramentas & Práticas', sk_req: 'Levantamento de requisitos',
     edu_t: 'Formação', edu_course: 'Técnico em Desenvolvimento de Sistemas', edu_now: 'jan. 2025 – dez. 2026',
@@ -129,7 +130,7 @@ const i18n = {
     about_p2: "I'm interested in back-end, REST APIs and software architecture. I like organizing code in layers (MVC), documenting my work and collaborating with Git and GitHub.",
     f0_k: 'Currently', f1_k: 'Current focus', f1_v: 'Java + Spring Boot', f2_k: 'Also learning', f2_v: 'Flutter, JavaScript, PHP',
     f3_k: 'Goal', f3_v: 'Work as a back-end developer', f4_k: 'Location',
-    proj_t: 'Projects', proj_more: 'See all repositories on GitHub →', code: 'View code →', study_t: 'Exercises and studies', study_p: 'Smaller projects built to practice concepts from class.', featured: 'FEATURED',
+    proj_t: 'Projects', proj_more: 'See all repositories on GitHub →', code: 'View code →', role_l: 'My part:', study_t: 'Exercises and studies', study_p: 'Smaller projects built to practice concepts from class.', featured: 'FEATURED',
     skills_t: 'Technologies', sk_lang: 'Languages', sk_back: 'Back-End & Data', sk_front: 'Front-End & Mobile',
     sk_tools: 'Tools & Practices', sk_req: 'Requirements analysis',
     edu_t: 'Education', edu_course: 'Technical Degree in Systems Development', edu_now: 'Jan 2025 – Dec 2026',
@@ -166,6 +167,7 @@ function renderProjects() {
         <h4>${nameOf(p)}</h4>
         <p class="kind mono">${p.kind[lang]}</p>
         <p class="d">${p.desc[lang]}</p>
+        ${p.role ? `<p class="role"><b>${i18n[lang].role_l}</b> ${p.role[lang]}</p>` : ''}
         <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
         <a href="${p.url || GH + p.repo}" target="_blank" rel="noopener">${i18n[lang].code}</a>
       </div>
